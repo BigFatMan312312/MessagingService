@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Invite User{% endblock %}
+
+{% block content %}
+    <h1>Invite User to {{ chat_room.name }}</h1>
+    <form method="POST" action="/invite_user/{{ chat_room.id }}">
+        <select name="user_id">
+            {% for user in users %}
+                <option value="{{ user.id }}" {% if user in chat_room.members %}disabled{% endif %}>{{ user.username }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Invite</button>
+    </form>
+{% endblock %}

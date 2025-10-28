@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Chat{% endblock %}
+
+{% block content %}
+    <h1>Your Chat Rooms</h1>
+    <div id="chat-rooms-container">
+    </div>
+
+    <h2><a href="/create_chat_room">Create New Chat Room</a></h2>
+
+    <hr>
+
+    <h1>Invites</h1>
+    <div id="invites-container">
+    </div>
+
+    <hr>
+
+    <p><a href="/logout">Logout</a></p>
+
+    <script>
+        function fetchChatRooms() {
+            fetch('/get_chat_rooms')
+                .then(response => response.json())
+                .then(data => {
+                    let chatRoomsContainer = document.getElementById('chat-rooms-container');
+                    chatRoomsContainer.innerHTML = '';
+                    data.chat_rooms.forEach(room => {
+                        let roomElement = document.createElement('div');
+                        roomElement.innerHTML = `<a href="/chat_room/${room.id}">${room.name}</a>`;
+                        chatRoomsContainer.appendChild(roomElement);
+                    });
+                });
+        }
+
+        function fetchInvites() {
+            fetch('/get_invites')
+                .then(response => response.json())
+                .then(data => {
+                    let invitesContainer = document.getElementById('invites-container');
+                    invitesContainer.innerHTML = '';
+                    data.invites.forEach(invite => {
+                        let inviteElement = document.createElement('p');
+                        inviteElement.innerHTML = `
+                            You have been invited to join ${invite.chat_room.name} by ${invite.inviter.username}.
+                            <a href="/accept_invite/${invite.id}">Accept</a>
+                            <a href="/decline_invite/${invite.id}">Decline</a>
+                        `;
+                        invitesContainer.appendChild(inviteElement);
+                    });
+                });
+        }
+
+        setInterval(fetchChatRooms, 5000);
+        setInterval(fetchInvites, 5000);
+        fetchChatRooms();
+        fetchInvites();
+    </script>
+{% endblock %}

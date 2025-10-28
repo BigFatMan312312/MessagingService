@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Create Chat Room{% endblock %}
+
+{% block content %}
+    <h1>Create Chat Room</h1>
+    <form method="POST" action="/create_chat_room">
+        <input type="text" name="name" placeholder="Chat Room Name" required>
+        <button type="submit">Create</button>
+    </form>
+{% endblock %}
